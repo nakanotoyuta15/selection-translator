@@ -6,7 +6,10 @@ No build step, no tracking, no bundled API keys.
 选中网页上的任意文字，松手后选区上方就会出现一张半透明的毛玻璃卡片，直接显示译文。左侧有一个小小的「关」按钮，可随时停用。
 
 ![明亮模式](docs/preview-light.png)
-![暗黑模式](docs/preview-dark.png)
+<img width="532" height="894" alt="image" src="https://github.com/user-attachments/assets/9ba613e2-86e8-407f-82b4-ad183c5359e3" />
+<img width="267" height="562" alt="image" src="https://github.com/user-attachments/assets/3f442fe8-69ca-4e61-bb4d-e0d2a2f5eda4" />
+
+
 
 ## 功能
 
