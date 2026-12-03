@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>划词翻译 · 设置</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body data-theme="auto">
+  <main class="app">
+    <header class="head">
+      <div class="brand">
+        <img class="logo" src="icons/icon48.png" alt="">
+        <div class="titles"><h1>划词翻译</h1><p class="sub">选中文字，译文即刻出现</p></div>
+      </div>
+      <label class="switch" title="开启或关闭划词翻译">
+        <input type="checkbox" id="enabled" aria-label="开启划词翻译">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="group">
+      <h2>翻译语言</h2>
+      <div class="lang-row">
+        <label class="field"><span>原文</span><select id="from" aria-label="原文语言"></select></label>
+        <button class="swap" id="swap" type="button" title="交换语言" aria-label="交换语言">⇄</button>
+        <label class="field"><span>译文</span><select id="to" aria-label="译文语言"></select></label>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>翻译引擎</h2>
+      <div class="engine-list" id="engineList" role="radiogroup" aria-label="翻译引擎">
+        <button type="button" class="engine-card" data-engine="google" role="radio" aria-checked="false">
+          <span class="engine-mark" aria-hidden="true">G</span>
+          <span class="engine-text"><strong>Google 翻译</strong><span class="engine-note">免费，无需填写密钥</span></span>
+          <span class="engine-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="engine-card" data-engine="mymemory" role="radio" aria-checked="false">
+          <span class="engine-mark my" aria-hidden="true">My</span>
+          <span class="engine-text"><strong>MyMemory</strong><span class="engine-note">免费，无需填写密钥，每日有额度</span></span>
+          <span class="engine-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="engine-card" data-engine="microsoft" role="radio" aria-checked="false">
+          <span class="engine-mark ms" aria-hidden="true">M</span>
+          <span class="engine-text"><strong>微软翻译</strong><span class="engine-note">需要 Azure 订阅密钥</span></span>
+          <span class="engine-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="engine-card" data-engine="baidu" role="radio" aria-checked="false">
+          <span class="engine-mark bd" aria-hidden="true">百</span>
+          <span class="engine-text"><strong>百度翻译</strong><span class="engine-note">需要 APPID 和密钥</span></span>
+          <span class="engine-check" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="engine-config" id="engineConfig" hidden>
+        <div class="credential-fields" id="microsoftFields" hidden>
+          <label class="field"><span>订阅密钥</span><input id="microsoftKey" type="password" autocomplete="off" placeholder="Azure Translator 的密钥"></label>
+          <label class="field"><span>区域（可选）</span><input id="microsoftRegion" type="text" autocomplete="off" placeholder="如 eastasia、global"></label>
+        </div>
+        <div class="credential-fields" id="baiduFields" hidden>
+          <label class="field"><span>APPID</span><input id="baiduAppid" type="text" autocomplete="off" placeholder="百度翻译开放平台 APPID"></label>
+          <label class="field"><span>密钥</span><input id="baiduSecret" type="password" autocomplete="off" placeholder="百度翻译开放平台密钥"></label>
+        </div>
+        <p class="hint" id="engineConfigHint"></p>
+      </div>
+
+      <button id="testEngine" class="button subtle" type="button">测试连接</button>
+      <p class="status" id="connectionStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="group">
+      <h2>外观</h2>
+      <div class="segmented" id="theme" role="group" aria-label="颜色主题">
+        <button type="button" data-value="auto">跟随系统</button>
+        <button type="button" data-value="light">明亮</button>
+        <button type="button" data-value="dark">暗黑</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>选中网页文字后会显示译文框，点左侧「关」可停用。点空白处或按 Esc 可收起。</p>
+      <p>译文请求会发送给你选择的翻译引擎。浏览器自带的复制等菜单由浏览器控制，扩展无法覆盖。</p>
+      <p class="version">v1.3.1</p>
+    </footer>
+  </main>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

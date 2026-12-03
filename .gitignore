@@ -1,0 +1,22 @@
+# Dependencies / build output
+node_modules/
+dist/
+build/
+
+# Archives
+*.zip
+*.crx
+*.pem
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
